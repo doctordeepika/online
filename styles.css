@@ -905,6 +905,12 @@ footer {
     margin-left: 2px;
 }
 
+.stat-dual {
+    font-size: 1.6rem;
+    line-height: 1.2;
+    letter-spacing: 0;
+}
+
 .stat-label {
     font-size: 0.9rem;
     font-weight: 600;
