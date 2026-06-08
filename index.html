@@ -4,12 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dr. Deepika - Premium Healthcare</title>
+    <meta name="description" content="Dr. Deepika — Consultant Laparoscopic & General Surgeon and Gynecologist in Patna. 20+ years experience. Robotic surgery certified (FALS). Available at Paras HMRI Hospital and Mathura Clinic, Kurji More.">
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- FontAwesome (solid + brands only — no unused styles) -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/solid.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/brands.min.css">
+    <!-- Preload above-the-fold images -->
+    <link rel="preload" as="image" href="pfp.webp" type="image/webp">
+    <link rel="preload" as="image" href="show1.webp" type="image/webp">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -27,7 +34,7 @@
         <div class="top-bar-glass">
             <div class="profile-section">
                 <div class="profile-photo-wrapper" id="profile-photo">
-                    <img src="pfp.jpg" alt="Dr. Deepika" class="profile-img">
+                    <img src="pfp.webp" alt="Dr. Deepika" class="profile-img">
                 </div>
                 <div class="profile-info">
                     <h1 id="doctor-name">Dr. Deepika</h1>
@@ -43,7 +50,7 @@
                 </div>
             </div>
             <div class="action-buttons">
-                <a href="https://wa.me/917739984916" target="_blank" class="btn btn-whatsapp glow-effect">
+                <a href="https://wa.me/917739984916?text=Hi%20Dr.%20Deepika%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" class="btn btn-whatsapp glow-effect">
                     <i class="fa-brands fa-whatsapp"></i> <span class="btn-text">WhatsApp</span>
                 </a>
                 <a href="tel:+917739984916" class="btn btn-phone glow-effect">
@@ -59,20 +66,49 @@
             <div class="slideshow-glass-container">
                 <div class="slides-wrapper">
                     <div class="slide active">
-                        <div class="blur-bg" style="background-image: url('show1.jpg');"></div>
-                        <img src="show1.jpg" alt="Dr Deepika Operating" class="slide-image">
+                        <div class="blur-bg" style="background-image: url('show1.webp');"></div>
+                        <img src="show1.webp" alt="Dr Deepika Operating" class="slide-image">
                     </div>
                     <div class="slide">
-                        <div class="blur-bg" style="background-image: url('show2.jpg');"></div>
-                        <img src="show2.jpg" alt="Dr Deepika Operating" class="slide-image">
+                        <div class="blur-bg" style="background-image: url('show2.webp');"></div>
+                        <img src="show2.webp" alt="Dr Deepika Operating" class="slide-image">
                     </div>
                     <div class="slide">
-                        <div class="blur-bg" style="background-image: url('show3.jpg');"></div>
-                        <img src="show3.jpg" alt="Dr Deepika Operating" class="slide-image">
+                        <div class="blur-bg" style="background-image: url('show3.webp');"></div>
+                        <img src="show3.webp" alt="Dr Deepika Operating" class="slide-image">
+                    </div>
+                    <button class="nav-btn prev" onclick="changeSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="nav-btn next" onclick="changeSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+                    <div class="dots-container">
+                        <div class="dot active" onclick="goToSlide(0)"></div>
+                        <div class="dot" onclick="goToSlide(1)"></div>
+                        <div class="dot" onclick="goToSlide(2)"></div>
                     </div>
                 </div>
                 
 
+            </div>
+        </section>
+
+        <!-- Stats Bar -->
+        <section id="stats">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">20+</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">4.3<i class="fa-solid fa-star"></i></span>
+                    <span class="stat-label">Google Rating</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">2</span>
+                    <span class="stat-label">Clinic Locations</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">FALS</span>
+                    <span class="stat-label">Robotic Certified</span>
+                </div>
             </div>
         </section>
 
@@ -114,14 +150,66 @@
                         <p class="role">Kurji More</p>
                     </div>
                     <div class="map-wrapper">
-                        <iframe 
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3597.123456789!2d85.1012345!3d25.6312345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed581234567890%3A0x123456789abcdef!2sKurji%20More!5e0!3m2!1sen!2sin!4v1700000000001!5m2!1sen!2sin" 
+                        <iframe
+                            src="https://maps.google.com/maps?q=Kurji+More,+Patna,+Bihar&output=embed"
                             width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
                         </iframe>
                     </div>
                     <a href="https://maps.app.goo.gl/XZTW8o3mt2WbkpPs9" target="_blank" class="card-action">
                         <span>Get Directions</span> <i class="fa-solid fa-arrow-right"></i>
                     </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="section">
+            <div class="section-header">
+                <span class="section-subtitle">EXPERTISE</span>
+                <h2 class="section-title">Specialisations</h2>
+            </div>
+            <div class="services-grid">
+                <div class="glass-card service-card hover-lift">
+                    <div class="service-icon"><i class="fa-solid fa-syringe"></i></div>
+                    <div class="service-text">
+                        <h3>Laparoscopic Surgery</h3>
+                        <p>Minimally invasive procedures with faster recovery and smaller incisions.</p>
+                    </div>
+                </div>
+                <div class="glass-card service-card hover-lift">
+                    <div class="service-icon"><i class="fa-solid fa-robot"></i></div>
+                    <div class="service-text">
+                        <h3>Robotic Surgery</h3>
+                        <p>Advanced robotic-assisted operations — FALS certified for precision care.</p>
+                    </div>
+                </div>
+                <div class="glass-card service-card hover-lift">
+                    <div class="service-icon"><i class="fa-solid fa-venus"></i></div>
+                    <div class="service-text">
+                        <h3>Gynaecological Surgery</h3>
+                        <p>Hysterectomy, fibroid removal, ovarian cysts, and endoscopic gynec procedures.</p>
+                    </div>
+                </div>
+                <div class="glass-card service-card hover-lift">
+                    <div class="service-icon"><i class="fa-solid fa-stethoscope"></i></div>
+                    <div class="service-text">
+                        <h3>General Surgery</h3>
+                        <p>Appendectomy, hernia repair, and a full range of general surgical procedures.</p>
+                    </div>
+                </div>
+                <div class="glass-card service-card hover-lift">
+                    <div class="service-icon"><i class="fa-solid fa-droplet"></i></div>
+                    <div class="service-text">
+                        <h3>Gallbladder Surgery</h3>
+                        <p>Laparoscopic cholecystectomy for gallstones and gallbladder disease.</p>
+                    </div>
+                </div>
+                <div class="glass-card service-card hover-lift">
+                    <div class="service-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <div class="service-text">
+                        <h3>Endoscopic Surgery</h3>
+                        <p>Diagnostic and therapeutic endoscopy, trained at PGI Chandigarh and AIIMS Delhi.</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -196,9 +284,13 @@
 
         <!-- Poster Section -->
         <section id="poster" class="section">
+            <div class="section-header">
+                <span class="section-subtitle">ANNOUNCEMENTS</span>
+                <h2 class="section-title">Latest Updates</h2>
+            </div>
             <div class="poster-glass-container">
                 <div class="poster-wrapper">
-                    <img src="poster.jpg" alt="Special Announcement Poster" class="poster-img">
+                    <img src="poster.webp" alt="Special Announcement Poster" class="poster-img">
                 </div>
             </div>
         </section>
@@ -214,7 +306,7 @@
                 </div>
                 <div class="footer-links">
                     <a href="tel:+917739984916" class="footer-link"><i class="fa-solid fa-phone"></i> +91 7739984916</a>
-                    <a href="https://wa.me/917739984916" class="footer-link"><i class="fa-brands fa-whatsapp"></i> +91 7739984916</a>
+                    <a href="https://wa.me/917739984916?text=Hi%20Dr.%20Deepika%2C%20I%27d%20like%20to%20book%20an%20appointment." class="footer-link"><i class="fa-brands fa-whatsapp"></i> +91 7739984916</a>
                 </div>
             </div>
             <div class="footer-bottom">
@@ -222,6 +314,11 @@
             </div>
         </div>
     </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/917739984916?text=Hi%20Dr.%20Deepika%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" class="floating-whatsapp" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
 
     <!-- Custom JS -->
     <script src="script.js"></script>
